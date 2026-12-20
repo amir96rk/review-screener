@@ -3,7 +3,7 @@
 // The small Worker in ./worker adds security headers and redirects / to /screener/.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "screener",
+  "name": "review-screener",
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
   "assets": {

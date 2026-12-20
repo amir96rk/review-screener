@@ -101,7 +101,7 @@ npm test         # engine tests
 npm run build    # static files in dist/screener/
 ```
 
-Deployment: the app is a Cloudflare Worker with static assets (`wrangler.jsonc`, Worker name `screener`). On amirrezakalantari.dev
+Deployment: the app is a Cloudflare Worker with static assets (`wrangler.jsonc`, Worker name `review-screener`). On amirrezakalantari.dev
 the main site forwards `/screener/*` to it.
 
 ## Code map
