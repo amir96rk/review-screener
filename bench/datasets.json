@@ -1,0 +1,72 @@
+[
+  {
+    "id": "Nagtegaal_2019",
+    "title": "Nudging healthcare professionals towards evidence-based medicine: A systematic scoping review",
+    "topic": "Nudging",
+    "license": "CC0",
+    "reference": "https://doi.org/10.30636/jbpa.22.71",
+    "records": 2019,
+    "included": 101,
+    "url": "https://raw.githubusercontent.com/asreview/systematic-review-datasets/metadata-v1-final/datasets/Nagtegaal_2019/output/Nagtegaal_2019.csv"
+  },
+  {
+    "id": "Appenzeller-Herzog_2020",
+    "title": "Comparative effectiveness of common therapies for Wilson disease: A systematic review and meta-analysis of controlled studies",
+    "topic": "Wilson disease",
+    "license": "CC BY 4.0",
+    "reference": "https://doi.org/10.1111/liv.14179",
+    "records": 3453,
+    "included": 29,
+    "url": "https://raw.githubusercontent.com/asreview/systematic-review-datasets/metadata-v1-final/datasets/Appenzeller-Herzog_2020/output/Appenzeller-Herzog_2020.csv"
+  },
+  {
+    "id": "Bannach-Brown_2019",
+    "title": "Machine learning algorithms for systematic review: reducing workload in a preclinical review of animal studies and reducing human screening error",
+    "topic": "Animal Model of Depression",
+    "license": "CC BY 4.0",
+    "reference": "https://doi.org/10.1186/s13643-019-0942-7",
+    "records": 1993,
+    "included": 280,
+    "url": "https://raw.githubusercontent.com/asreview/systematic-review-datasets/metadata-v1-final/datasets/Bannach-Brown_2019/output/Bannach-Brown_2019.csv"
+  },
+  {
+    "id": "Kwok_2020",
+    "title": "Virus Metagenomics in Farm Animals: A Systematic Review",
+    "topic": "Virus Metagenomics",
+    "license": "CC BY 4.0",
+    "reference": "https://doi.org/10.3390/v12010107",
+    "records": 2481,
+    "included": 120,
+    "url": "https://raw.githubusercontent.com/asreview/systematic-review-datasets/metadata-v1-final/datasets/Kwok_2020/output/Kwok_2020.csv"
+  },
+  {
+    "id": "Wolters_2018",
+    "title": "Coronary heart disease, heart failure, and the risk of dementia: A systematic review and meta-analysis",
+    "topic": "Dementia",
+    "license": "CC BY 4.0",
+    "reference": "https://doi.org/10.1016/j.jalz.2018.01.007",
+    "records": 5019,
+    "included": 19,
+    "url": "https://raw.githubusercontent.com/asreview/systematic-review-datasets/metadata-v1-final/datasets/Wolters_2018/output/Wolters_2018.csv"
+  },
+  {
+    "id": "van_de_Schoot_2017",
+    "title": "The GRoLTS-Checklist: Guidelines for Reporting on Latent Trajectory Studies",
+    "topic": "PTSD Trajectories",
+    "license": "CC BY 4.0",
+    "reference": "https://doi.org/10.1080/10705511.2016.1247646",
+    "records": 6189,
+    "included": 43,
+    "url": "https://raw.githubusercontent.com/asreview/systematic-review-datasets/metadata-v1-final/datasets/van_de_Schoot_2017/output/van_de_Schoot_2017.csv"
+  },
+  {
+    "id": "Bos_2018",
+    "title": "Cerebral small vessel disease and the risk of dementia: A systematic review and meta-analysis of population?based evidence",
+    "topic": "Dementia",
+    "license": "CC BY 4.0",
+    "reference": "https://doi.org/10.1016/j.jalz.2018.04.007",
+    "records": 5746,
+    "included": 11,
+    "url": "https://raw.githubusercontent.com/asreview/systematic-review-datasets/metadata-v1-final/datasets/Bos_2018/output/Bos_2018.csv"
+  }
+]

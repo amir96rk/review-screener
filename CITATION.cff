@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use Review Screener in teaching or research, please cite it as below."
+title: "Review Screener: AI-assisted title and abstract screening for systematic reviews"
+type: software
+authors:
+  - family-names: Kalantari
+    given-names: Amirreza
+    website: "https://amirrezakalantari.dev"
+repository-code: "https://github.com/amir96rk/review-screener"
+url: "https://amirrezakalantari.dev/screener/"
+license: MIT
+version: "0.1.0"
+date-released: "2026-12-20"
+keywords: [systematic review, screening, active learning, sentence transformers, hugging face, openalex, information retrieval]

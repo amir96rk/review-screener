@@ -1,0 +1,15 @@
+// Cloudflare Workers configuration.
+// The app is a folder of static files (./dist/screener/, served at /screener/).
+// The small Worker in ./worker adds security headers and redirects / to /screener/.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "screener",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "observability": { "enabled": true }
+}

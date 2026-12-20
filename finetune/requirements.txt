@@ -1,0 +1,7 @@
+sentence-transformers>=5.0
+datasets
+scikit-learn
+onnx
+onnxruntime
+optimum[onnxruntime]
+huggingface_hub

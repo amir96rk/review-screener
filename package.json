@@ -1,0 +1,33 @@
+{
+  "name": "review-screener",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "AI-assisted title/abstract screening for systematic reviews that runs in your browser, using Hugging Face sentence-transformer models and active learning.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "rm -rf dist && vite build",
+    "preview": "vite preview",
+    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "test": "vitest run",
+    "data": "node bench/get-data.mjs",
+    "bench": "tsx bench/run.ts"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "@huggingface/transformers": "^4.3.2",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@types/node": "^26.6.12",
+    "svelte": "^5.63.0",
+    "svelte-check": "^4.8.1",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.176.0"
+  }
+}
