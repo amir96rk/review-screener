@@ -115,7 +115,10 @@ def build_examples(reviews, per_review: int, seed: int):
 def simulate(X: np.ndarray, y: np.ndarray, seed: int, batch_fraction=0.02, C=1.0) -> dict:
     """Same procedure as the app (src/engine/simulate.ts): 1 relevant + 1 irrelevant
     random start, balanced logistic regression, retrain on a 2% schedule."""
+    import warnings
     from sklearn.linear_model import LogisticRegression
+
+    warnings.filterwarnings("ignore", category=FutureWarning)
 
     rnd = np.random.default_rng(seed)
     inc, exc = np.flatnonzero(y == 1), np.flatnonzero(y == 0)
@@ -193,6 +196,7 @@ def main():
 
     results = {"base_model": a.base, "test_reviews": [t[0] for t in test]}
     base = SentenceTransformer(a.base)
+    base.max_seq_length = 256  # titles + abstracts; keeps memory use modest
     if not a.skip_base_eval:
         print(f"\nBefore fine-tuning ({a.base}):", flush=True)
         results["before"] = evaluate(base, test)
@@ -205,7 +209,7 @@ def main():
         num_train_epochs=a.epochs,
         per_device_train_batch_size=a.batch,
         learning_rate=a.lr,
-        warmup_ratio=0.1,
+        warmup_steps=max(1, len(ex) // a.batch // 10),
         batch_sampler=BatchSamplers.NO_DUPLICATES,
         save_strategy="no",
         logging_steps=50,
@@ -240,15 +244,32 @@ def main():
 
 def export_onnx(out: Path):
     """ONNX weights in the layout Transformers.js expects: onnx/model.onnx (fp32)
-    and onnx/model_quantized.onnx (int8, used with dtype 'q8')."""
-    from sentence_transformers import SentenceTransformer, export_dynamic_quantized_onnx_model
+    and onnx/model_quantized.onnx (int8, used with dtype 'q8'). Uses torch.onnx
+    and onnxruntime directly, so no extra export package is needed."""
+    import torch
+    from onnxruntime.quantization import QuantType, quantize_dynamic
+    from transformers import AutoModel, AutoTokenizer
 
-    m = SentenceTransformer(str(out), backend="onnx", model_kwargs={"export": True})
-    m.save_pretrained(str(out))
-    export_dynamic_quantized_onnx_model(m, "avx2", str(out))
-    q = out / "onnx" / "model_qint8_avx2.onnx"
-    if q.exists():
-        q.rename(out / "onnx" / "model_quantized.onnx")
+    tok = AutoTokenizer.from_pretrained(str(out))
+    model = AutoModel.from_pretrained(str(out)).eval()
+    sample = tok(["a title. an abstract"], return_tensors="pt")
+    names = [k for k in ("input_ids", "attention_mask", "token_type_ids") if k in sample]
+    (out / "onnx").mkdir(exist_ok=True)
+    fp32 = out / "onnx" / "model.onnx"
+
+    class Wrap(torch.nn.Module):
+        def __init__(self, m):
+            super().__init__()
+            self.m = m
+
+        def forward(self, *args):
+            return self.m(**dict(zip(names, args))).last_hidden_state
+
+    dyn = {n: {0: "batch", 1: "sequence"} for n in names}
+    dyn["last_hidden_state"] = {0: "batch", 1: "sequence"}
+    torch.onnx.export(Wrap(model), tuple(sample[n] for n in names), str(fp32), input_names=names,
+                      output_names=["last_hidden_state"], dynamic_axes=dyn, opset_version=17, dynamo=False)
+    quantize_dynamic(str(fp32), str(out / "onnx" / "model_quantized.onnx"), weight_type=QuantType.QInt8)
 
 
 def write_card(out: Path, a, r: dict):

@@ -12,7 +12,8 @@
     "check": "svelte-check --tsconfig ./tsconfig.json",
     "test": "vitest run",
     "data": "node bench/get-data.mjs",
-    "bench": "tsx bench/run.ts"
+    "bench": "tsx bench/run.ts",
+    "bench:table": "node bench/table.mjs"
   },
   "engines": {
     "node": ">=22.12.0"

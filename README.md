@@ -35,15 +35,51 @@ record, averaged over 5 runs (`npm run data && npm run bench`). WSS@95% is the s
 95% of the relevant ones, compared with random order.
 
 <!-- BENCHMARK:START -->
-_Results are in [`bench/results.json`](bench/results.json)._
+WSS@95% (higher is better), start = 1 relevant + 1 irrelevant record, mean of 5 runs. Run on 2026-12-20.
+
+| Review (topic) | Records | Relevant | TF-IDF (baseline) | all-MiniLM-L6-v2 | bge-small-en-v1.5 |
+|---|---:|---:|---:|---:|---:|
+| Nagtegaal 2019 (Nudging) | 2,019 | 101 | 68.2% | 58.9% | 62.9% |
+| Appenzeller-Herzog 2020 (Wilson disease) | 3,453 | 29 | 66.8% | 56.9% | 43.5% |
+| Bannach-Brown 2019 (Animal Model of Depression) | 1,993 | 280 | 42.8% | 49.8% | 59.5% |
+| Kwok 2020 (Virus Metagenomics) | 2,481 | 120 | 64.1% | 53.3% | 68.0% |
+| Wolters 2018 (Dementia) | 5,019 | 19 | 79.1% | 88.5% | 72.7% |
+| van de Schoot 2017 (PTSD Trajectories) | 6,189 | 43 | 91.6% | 89.7% | 91.2% |
+| Bos 2018 (Dementia) | 5,746 | 11 | 86.9% | 88.4% | 86.7% |
+| **Mean** | | | **71.4%** | **69.3%** | **69.2%** |
+
+Starting from the review question only (no known papers), mean WSS@95%: TF-IDF (baseline) 70.1%, all-MiniLM-L6-v2 71.2%, bge-small-en-v1.5 69.3%.
+Mean recall after screening 10% of records: TF-IDF (baseline) 81.3%, all-MiniLM-L6-v2 78.0%, bge-small-en-v1.5 78.7%.
 <!-- BENCHMARK:END -->
 
-## Fine-tuned model
+## Fine-tuning a screening model
 
-`finetune/` fine-tunes `all-MiniLM-L6-v2` on 20 *other* finished reviews (MultipleNegativesRankingLoss, with excluded records from the same search as hard negatives) and evaluates on the 7 benchmark reviews it never saw. It exports ONNX weights for Transformers.js and can publish the model to the Hugging Face Hub:
+`finetune/` fine-tunes `all-MiniLM-L6-v2` on 20 *other* finished reviews from SYNERGY (MultipleNegativesRankingLoss: the
+anchor is the review question or an included study, the positive is another included study, and the hard negative is a study
+excluded from the same search). It then tests the model on the 7 benchmark reviews it never saw, exports ONNX weights for
+Transformers.js (checked to give the same embeddings as PyTorch), and can publish the model to the Hugging Face Hub.
 
 - Script: [`finetune/train.py`](finetune/train.py)
 - Colab notebook (free GPU): [`finetune/finetune_screening_model.ipynb`](finetune/finetune_screening_model.ipynb)
+
+**First trial (CPU, small):** 1,820 triplets, 1 epoch, batch 16, with test reviews subsampled to at most 1,500 records (all
+relevant ones kept). The same simulation was run before and after training:
+
+| Unseen test review | Before | After |
+|---|---:|---:|
+| Nagtegaal 2019 | 65.6% | 64.1% |
+| Appenzeller-Herzog 2020 | 62.4% | 47.4% |
+| Bannach-Brown 2019 | 52.3% | 46.0% |
+| Kwok 2020 | 62.3% | 65.3% |
+| Wolters 2018 | 84.2% | 78.2% |
+| van de Schoot 2017 | 86.0% | 84.4% |
+| Bos 2018 | 87.1% | 81.5% |
+| **Mean WSS@95%** | **71.4%** | **66.7%** |
+
+This small fine-tune made screening **worse** on reviews it had not seen (−4.7 points), so it is not used in the app. A likely
+reason is that 15 of the 20 training reviews are drug-class reviews, so the model learned what "relevant" means for those topics,
+not for new ones. Next steps: more and more varied training reviews (the 114 reviews of SYNERGY+), leave-one-review-out
+evaluation, and a lower learning rate. The notebook runs the larger setting (400 triplets per review) on a free GPU.
 
 ## Limits
 

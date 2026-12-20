@@ -141,6 +141,286 @@
       "recall10": 0.9090909090909091,
       "recall20": 1,
       "seconds": 6.629
+    },
+    {
+      "dataset": "Nagtegaal_2019",
+      "model": "minilm",
+      "start": "1+1 papers",
+      "wss95": 0.5885721368368865,
+      "sd_wss95": 0.000991571641051081,
+      "recall10": 0.718,
+      "recall20": 0.93,
+      "seconds": 18.6238
+    },
+    {
+      "dataset": "Nagtegaal_2019",
+      "model": "minilm",
+      "start": "question only",
+      "wss95": 0.5790242694403169,
+      "sd_wss95": 0,
+      "recall10": 0.693069306930693,
+      "recall20": 0.9306930693069307,
+      "seconds": 13.675
+    },
+    {
+      "dataset": "Nagtegaal_2019",
+      "model": "bge-small",
+      "start": "1+1 papers",
+      "wss95": 0.6287307882994545,
+      "sd_wss95": 0.003878553736362485,
+      "recall10": 0.6620000000000001,
+      "recall20": 0.898,
+      "seconds": 22.645400000000002
+    },
+    {
+      "dataset": "Nagtegaal_2019",
+      "model": "bge-small",
+      "start": "question only",
+      "wss95": 0.637964338781575,
+      "sd_wss95": 0,
+      "recall10": 0.6534653465346535,
+      "recall20": 0.900990099009901,
+      "seconds": 18.945
+    },
+    {
+      "dataset": "Appenzeller-Herzog_2020",
+      "model": "minilm",
+      "start": "1+1 papers",
+      "wss95": 0.56871921182266,
+      "sd_wss95": 0.030683679002508443,
+      "recall10": 0.5428571428571429,
+      "recall20": 0.7,
+      "seconds": 41.7678
+    },
+    {
+      "dataset": "Appenzeller-Herzog_2020",
+      "model": "minilm",
+      "start": "question only",
+      "wss95": 0.649681436432088,
+      "sd_wss95": 0,
+      "recall10": 0.5517241379310345,
+      "recall20": 0.9310344827586207,
+      "seconds": 48.6
+    },
+    {
+      "dataset": "Appenzeller-Herzog_2020",
+      "model": "bge-small",
+      "start": "1+1 papers",
+      "wss95": 0.43548246884960873,
+      "sd_wss95": 0.009646548481482756,
+      "recall10": 0.6642857142857143,
+      "recall20": 0.8642857142857144,
+      "seconds": 32.543400000000005
+    },
+    {
+      "dataset": "Appenzeller-Herzog_2020",
+      "model": "bge-small",
+      "start": "question only",
+      "wss95": 0.4686794092093831,
+      "sd_wss95": 0,
+      "recall10": 0.7931034482758621,
+      "recall20": 0.896551724137931,
+      "seconds": 33.599
+    },
+    {
+      "dataset": "Bannach-Brown_2019",
+      "model": "minilm",
+      "start": "1+1 papers",
+      "wss95": 0.497865394274234,
+      "sd_wss95": 0.000864121071526144,
+      "recall10": 0.5132616487455197,
+      "recall20": 0.8272401433691756,
+      "seconds": 24.235400000000002
+    },
+    {
+      "dataset": "Bannach-Brown_2019",
+      "model": "minilm",
+      "start": "question only",
+      "wss95": 0.4984194681384847,
+      "sd_wss95": 0,
+      "recall10": 0.4857142857142857,
+      "recall20": 0.8142857142857143,
+      "seconds": 21.387
+    },
+    {
+      "dataset": "Bannach-Brown_2019",
+      "model": "bge-small",
+      "start": "1+1 papers",
+      "wss95": 0.5953038674033149,
+      "sd_wss95": 0.0009739186052067018,
+      "recall10": 0.5211469534050179,
+      "recall20": 0.8422939068100359,
+      "seconds": 26.5928
+    },
+    {
+      "dataset": "Bannach-Brown_2019",
+      "model": "bge-small",
+      "start": "question only",
+      "wss95": 0.6042900150526843,
+      "sd_wss95": 0,
+      "recall10": 0.5178571428571429,
+      "recall20": 0.825,
+      "seconds": 34.237
+    },
+    {
+      "dataset": "Kwok_2020",
+      "model": "minilm",
+      "start": "1+1 papers",
+      "wss95": 0.5326542960871319,
+      "sd_wss95": 0.004022573896673778,
+      "recall10": 0.6991596638655462,
+      "recall20": 0.9042016806722689,
+      "seconds": 26.238999999999997
+    },
+    {
+      "dataset": "Kwok_2020",
+      "model": "minilm",
+      "start": "question only",
+      "wss95": 0.6134421604191858,
+      "sd_wss95": 0,
+      "recall10": 0.675,
+      "recall20": 0.9,
+      "seconds": 26.901
+    },
+    {
+      "dataset": "Kwok_2020",
+      "model": "bge-small",
+      "start": "1+1 papers",
+      "wss95": 0.6798104074223477,
+      "sd_wss95": 0.0037616920457845177,
+      "recall10": 0.7344537815126051,
+      "recall20": 0.8705882352941178,
+      "seconds": 24.3656
+    },
+    {
+      "dataset": "Kwok_2020",
+      "model": "bge-small",
+      "start": "question only",
+      "wss95": 0.6722893994357113,
+      "sd_wss95": 0,
+      "recall10": 0.7333333333333333,
+      "recall20": 0.8583333333333333,
+      "seconds": 22.86
+    },
+    {
+      "dataset": "Wolters_2018",
+      "model": "minilm",
+      "start": "1+1 papers",
+      "wss95": 0.8848216065377716,
+      "sd_wss95": 0.0013100798664664069,
+      "recall10": 1,
+      "recall20": 1,
+      "seconds": 5.2238
+    },
+    {
+      "dataset": "Wolters_2018",
+      "model": "minilm",
+      "start": "question only",
+      "wss95": 0.8802649930264993,
+      "sd_wss95": 0,
+      "recall10": 1,
+      "recall20": 1,
+      "seconds": 6.709
+    },
+    {
+      "dataset": "Wolters_2018",
+      "model": "bge-small",
+      "start": "1+1 papers",
+      "wss95": 0.7274765796292605,
+      "sd_wss95": 0.0011999136490566035,
+      "recall10": 0.9444444444444444,
+      "recall20": 0.9444444444444444,
+      "seconds": 15.2894
+    },
+    {
+      "dataset": "Wolters_2018",
+      "model": "bge-small",
+      "start": "question only",
+      "wss95": 0.716288105200239,
+      "sd_wss95": 0,
+      "recall10": 0.9473684210526315,
+      "recall20": 0.9473684210526315,
+      "seconds": 15.515
+    },
+    {
+      "dataset": "van_de_Schoot_2017",
+      "model": "minilm",
+      "start": "1+1 papers",
+      "wss95": 0.8969427369783242,
+      "sd_wss95": 0.009564377547133287,
+      "recall10": 0.9857142857142858,
+      "recall20": 1,
+      "seconds": 12.556999999999999
+    },
+    {
+      "dataset": "van_de_Schoot_2017",
+      "model": "minilm",
+      "start": "question only",
+      "wss95": 0.8977684346701164,
+      "sd_wss95": 0,
+      "recall10": 0.9767441860465116,
+      "recall20": 1,
+      "seconds": 14.614
+    },
+    {
+      "dataset": "van_de_Schoot_2017",
+      "model": "bge-small",
+      "start": "1+1 papers",
+      "wss95": 0.9124716920090584,
+      "sd_wss95": 0.00460717777260895,
+      "recall10": 1,
+      "recall20": 1,
+      "seconds": 5.3978
+    },
+    {
+      "dataset": "van_de_Schoot_2017",
+      "model": "bge-small",
+      "start": "question only",
+      "wss95": 0.8987386804657179,
+      "sd_wss95": 0,
+      "recall10": 1,
+      "recall20": 1,
+      "seconds": 8.083
+    },
+    {
+      "dataset": "Bos_2018",
+      "model": "minilm",
+      "start": "1+1 papers",
+      "wss95": 0.8836002785515319,
+      "sd_wss95": 0.013715569550703523,
+      "recall10": 1,
+      "recall20": 1,
+      "seconds": 6.666200000000001
+    },
+    {
+      "dataset": "Bos_2018",
+      "model": "minilm",
+      "start": "question only",
+      "wss95": 0.8633310128785241,
+      "sd_wss95": 0,
+      "recall10": 1,
+      "recall20": 1,
+      "seconds": 6.246
+    },
+    {
+      "dataset": "Bos_2018",
+      "model": "bge-small",
+      "start": "1+1 papers",
+      "wss95": 0.8670612813370473,
+      "sd_wss95": 0.008975996264181397,
+      "recall10": 0.9800000000000001,
+      "recall20": 1,
+      "seconds": 8.815000000000001
+    },
+    {
+      "dataset": "Bos_2018",
+      "model": "bge-small",
+      "start": "question only",
+      "wss95": 0.8548033414549251,
+      "sd_wss95": 0,
+      "recall10": 1,
+      "recall20": 1,
+      "seconds": 9.341
     }
   ]
 }

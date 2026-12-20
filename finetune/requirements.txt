@@ -1,7 +1,6 @@
-sentence-transformers>=5.0
+sentence-transformers[train]>=5.0
 datasets
 scikit-learn
 onnx
 onnxruntime
-optimum[onnxruntime]
 huggingface_hub
