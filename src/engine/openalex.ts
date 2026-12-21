@@ -89,6 +89,22 @@ export async function searchWorks(query: string, o: SearchOptions = {}): Promise
   return { records: out, total };
 }
 
+/**
+ * One page of search results (up to 200). `sort` lets OpenAlex order *all*
+ * matches (e.g. newest or most cited first) instead of only the top hits.
+ */
+export async function searchPage(
+  query: string,
+  o: { page?: number; perPage?: number; sort?: 'relevance' | 'cited_by_count:desc' | 'publication_date:desc'; fromYear?: number; toYear?: number; apiKey?: string; idOffset?: number; fullText?: boolean } = {},
+): Promise<{ records: RecordItem[]; total: number }> {
+  // By default only papers whose title or abstract matches; full-text mentions are optional.
+  const inTA = o.fullText ? '' : `title_and_abstract.search:${query.replace(/[,|:]/g, ' ')}`;
+  const filters = [inTA, o.fromYear ? `from_publication_date:${o.fromYear}-01-01` : '', o.toYear ? `to_publication_date:${o.toYear}-12-31` : ''].filter(Boolean).join(',');
+  const r = await get('/works', { search: query, filter: filters, select: SELECT, sort: o.sort && o.sort !== 'relevance' ? o.sort : '', per_page: String(o.perPage ?? 200), page: String(o.page ?? 1) }, o.apiKey);
+  const off = o.idOffset ?? 0;
+  return { records: r.results.filter((w) => w.title).map((w, i) => toRecord(w, off + i)), total: r.meta.count };
+}
+
 /** Adds citation counts and open-access status to records that have a DOI (50 per request). */
 export async function addCitations(records: RecordItem[], o: { apiKey?: string; onProgress?: (done: number, total: number) => void } = {}): Promise<number> {
   const withDoi = records.filter((r) => r.doi);
