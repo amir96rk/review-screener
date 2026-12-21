@@ -11,5 +11,7 @@
     "binding": "ASSETS",
     "run_worker_first": true
   },
+  // Needed for the pull-request preview builds (wrangler preview). Empty is fine.
+  "previews": {},
   "observability": { "enabled": true }
 }
