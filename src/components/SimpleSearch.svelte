@@ -37,6 +37,8 @@
   let pages = 0;
   let searched = $state('');
   let find = $state('');
+  let perPage = $state(20);
+  let pageNo = $state(1);
   let busy = $state(false);
   let aiStatus = $state('');
   let error = $state('');
@@ -63,6 +65,21 @@
     const list = sorted.map((r, i) => ({ r, n: i + 1 }));
     return f ? list.filter(({ r }) => `${r.title} ${r.authors || ''} ${r.journal || ''}`.toLowerCase().includes(f)) : list;
   });
+
+  const pageCount = $derived(Math.max(1, Math.ceil(shown.length / perPage)));
+  const pageRows = $derived(shown.slice((pageNo - 1) * perPage, pageNo * perPage));
+  /** Page numbers to show: first, last, and two either side of the current page. */
+  const pageList = $derived.by(() => {
+    const out: (number | '…')[] = [];
+    for (let i = 1; i <= pageCount; i++) {
+      if (i === 1 || i === pageCount || Math.abs(i - pageNo) <= 2) out.push(i);
+      else if (out[out.length - 1] !== '…') out.push('…');
+    }
+    return out;
+  });
+  // Back to page 1 whenever the list itself changes.
+  $effect(() => { void sort; void find; void perPage; void searched; void source; pageNo = 1; });
+  function goPage(n: number) { pageNo = Math.min(Math.max(1, n), pageCount); document.querySelector('.tablewrap')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 
   async function load(q: string, src: Source, append: boolean) {
     const my = append ? run : ++run;
@@ -178,7 +195,7 @@
           </tr>
         </thead>
         <tbody>
-          {#each shown as { r, n } (r.id)}
+          {#each pageRows as { r, n } (r.id)}
             <tr>
               <td class="n muted">{n}</td>
               <td>
@@ -194,8 +211,16 @@
       </table>
       {#if find && !shown.length}<p class="small muted empty">None of the {rows.length} loaded papers match "{find}". Load more papers, or narrow the years.</p>{/if}
     </div>
-    {#if rows.length < total}
-      <div class="morebar"><button class="btn" type="button" onclick={more} disabled={busy}>{busy ? 'Loading…' : `Load ${Math.min(PAGE, total - rows.length)} more`}</button>
+    <nav class="pager" aria-label="Result pages">
+      <button class="btn small" type="button" onclick={() => goPage(pageNo - 1)} disabled={pageNo === 1}>‹ Previous</button>
+      {#each pageList as n, i (i)}
+        {#if n === '…'}<span class="muted">…</span>{:else}<button class={["btn small", { current: n === pageNo }]} type="button" aria-current={n === pageNo ? 'page' : undefined} onclick={() => goPage(n)}>{n}</button>{/if}
+      {/each}
+      <button class="btn small" type="button" onclick={() => goPage(pageNo + 1)} disabled={pageNo === pageCount}>Next ›</button>
+      <label class="small muted">Per page <select bind:value={perPage}><option value={10}>10</option><option value={20}>20</option><option value={50}>50</option></select></label>
+    </nav>
+    {#if rows.length < total && pageNo === pageCount}
+      <div class="morebar"><button class="btn" type="button" onclick={more} disabled={busy}>{busy ? 'Loading…' : `Load ${Math.min(PAGE, total - rows.length)} more papers`}</button>
       {#if sort === 'perYear' || sort === 'match' || sort === 'mix'}<span class="small muted">Sorting applies to the {rows.length} papers loaded.</span>{/if}</div>
     {/if}
     <p class="small muted foot">
@@ -227,6 +252,9 @@
   .resbar-r label { display: flex; align-items: center; gap: 0.4rem; margin: 0; }
   .ai { color: var(--accent); }
   .find { padding: 0.3rem 0.5rem; border: 1px solid var(--line); border-radius: var(--radius); font-size: 0.85rem; width: 15rem; }
+  .pager { display: flex; gap: 0.3rem; align-items: center; justify-content: center; flex-wrap: wrap; }
+  .pager label { display: flex; align-items: center; gap: 0.3rem; margin-left: 0.8rem; }
+  .pager .current { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
   .morebar { display: flex; gap: 0.8rem; align-items: center; justify-content: center; }
   .empty { padding: 0.8rem; margin: 0; }
   .tablewrap { overflow-x: auto; }
