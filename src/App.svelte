@@ -5,6 +5,7 @@
   import SimulateView from './components/SimulateView.svelte';
   import ExportView from './components/ExportView.svelte';
   import About from './components/About.svelte';
+  import SimpleSearch from './components/SimpleSearch.svelte';
 
   const AUTHOR = {
     name: 'Amirreza Kalantari',
@@ -14,6 +15,9 @@
     github: 'https://github.com/amir96rk/review-screener',
   };
   let showAbout = $state(false);
+  /** The simple topic search is the front page; the full screening workflow is one click away. */
+  let advanced = $state(location.hash === '#screen');
+  function setMode(a: boolean) { advanced = a; history.replaceState(null, '', a ? '#screen' : location.pathname); }
   const tabs = [
     { id: 'screen', label: 'Screen' },
     { id: 'simulate', label: 'Simulate' },
@@ -24,9 +28,10 @@
 <header class="top">
   <a class="brand" href={import.meta.env.BASE_URL} aria-label="Review Screener home">
     <img src={`${import.meta.env.BASE_URL}favicon.svg`} width="30" height="30" alt="" />
-    <span><b>Review Screener</b><small>AI-assisted article screening for systematic reviews</small></span>
+    <span><b>Review Screener</b><small>Find key papers by relevance and citations</small></span>
   </a>
   <nav>
+    <button class="btn ghost small light" type="button" onclick={() => setMode(!advanced)}>{advanced ? 'Simple search' : 'Screening tool'}</button>
     <a class="byline" href={AUTHOR.site} rel="author">by {AUTHOR.name}</a>
     <button class="btn ghost small light" type="button" onclick={() => (showAbout = !showAbout)} aria-expanded={showAbout}>How it works</button>
     <a class="btn ghost small light" href={AUTHOR.github} rel="noopener">GitHub</a>
@@ -35,6 +40,9 @@
 
 {#if showAbout}<About author={AUTHOR} onclose={() => (showAbout = false)} />{/if}
 
+{#if !advanced}
+<SimpleSearch />
+{:else}
 <main class="layout">
   <aside class="left"><Setup /></aside>
   <section class="right">
@@ -63,6 +71,7 @@
     {/if}
   </section>
 </main>
+{/if}
 
 <footer class="foot small muted">
   Made by <a href={AUTHOR.site} rel="author">{AUTHOR.name}</a> · <a href={`mailto:${AUTHOR.email}`}>{AUTHOR.email}</a> · <a href={AUTHOR.linkedin} rel="noopener">LinkedIn</a> · <a href={`${AUTHOR.github}/issues`} rel="noopener">Report a problem</a> · Models via <a href="https://huggingface.co/docs/transformers.js" rel="noopener">Transformers.js</a> · Articles and citations from <a href="https://openalex.org" rel="noopener">OpenAlex</a>
